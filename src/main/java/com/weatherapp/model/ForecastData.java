@@ -1,4 +1,4 @@
-package main.java.com.weatherapp.model;
+package com.weatherapp.model;
 
 import java.time.ZoneOffset;
 import java.util.List;

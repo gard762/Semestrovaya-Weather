@@ -1,7 +1,7 @@
-package main.java.com.weatherapp.config;
+package com.weatherapp.config;
 
-import main.java.com.weatherapp.exception.ConfigException;
-import org.junit.jupiter.api.Test;
+import com.weatherapp.exception.ConfigException;
+import org.testng.annotations.Test;
 
 import java.util.List;
 import java.util.Map;

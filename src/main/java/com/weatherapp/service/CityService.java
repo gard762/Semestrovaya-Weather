@@ -1,6 +1,6 @@
-package main.java.com.weatherapp.service;
+package com.weatherapp.service;
 
-import main.java.com.weatherapp.model.City;
+import com.weatherapp.model.City;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package main.java.com.weatherapp.model;
+package com.weatherapp.model;
 
 public record City(Long id, String name, String country, String state, double lat, double lon) {
 

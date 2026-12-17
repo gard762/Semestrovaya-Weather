@@ -1,0 +1,17 @@
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\config\AppConfig.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\config\AppConfigTest.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\ApiException.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\CityNotFoundException.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\ConfigException.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\DatabaseException.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\WeatherAppException.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\City.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\CurrentWeather.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\DailyForecast.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\ForecastData.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\ForecastEntry.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\model\WeatherReport.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\repository\CityRepository.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\service\CityService.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\service\WeatherService.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\testutil\TestSupport.java

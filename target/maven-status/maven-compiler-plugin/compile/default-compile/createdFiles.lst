@@ -4,9 +4,12 @@ com\weatherapp\repository\CityRepository.class
 com\weatherapp\api\WeatherClient.class
 com\weatherapp\exception\WeatherAppException.class
 com\weatherapp\exception\ConfigException.class
+com\weatherapp\repository\JdbcCityRepository.class
 com\weatherapp\api\JdkHttpFetcher.class
+com\weatherapp\db\DatabaseInitializer.class
 com\weatherapp\api\WeatherApi.class
 com\weatherapp\testutil\TestSupport.class
+com\weatherapp\db\ConnectionFactory.class
 com\weatherapp\service\WeatherService.class
 com\weatherapp\model\ForecastData.class
 com\weatherapp\service\CityService.class

@@ -4,4 +4,7 @@ C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\api\UrlUtilsTest.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\api\WeatherClientTest.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\config\AppConfigTest.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\manual\ConsoleDemo.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\repository\JdbcCityRepositoryTest.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\service\CityServiceImplTest.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\test\java\com\weatherapp\service\WeatherServiceImplTest.java

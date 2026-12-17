@@ -5,6 +5,9 @@ import com.weatherapp.config.AppConfig;
 import com.weatherapp.exception.ApiException;
 import com.weatherapp.model.City;
 import com.weatherapp.model.CurrentWeather;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+
 
 public class WeatherClient implements WeatherApi {
 
@@ -13,6 +16,8 @@ public class WeatherClient implements WeatherApi {
     private final String apiKey;
     private final String units;
     private final String lang;
+
+    private static final Logger log = (Logger) LoggerFactory.getLogger(WeatherClient.class);
 
     public WeatherClient(HttpFetcher fetcher, AppConfig config) {
         this.fetcher = fetcher;
@@ -30,7 +35,9 @@ public class WeatherClient implements WeatherApi {
                 + "&units=" + units
                 + "&lang=" + lang
                 + "&appid=" + UrlUtils.encode(apiKey);
-        return parse(fetcher.get(url));
+        CurrentWeather weather = parse(fetcher.get(url));
+        log.debug("Получена текущая погода для {}", city.name());
+        return weather;
     }
 
     CurrentWeather parse(String json) {
@@ -40,7 +47,6 @@ public class WeatherClient implements WeatherApi {
             throw new ApiException("В ответе сервера нет данных о погоде");
         }
         JsonNode weather = root.path("weather").path(0);
-        // rain/snow/wind.deg необязательны: отсутствие значения = 0
         double precipitation = root.path("rain").path("1h").asDouble(0)
                 + root.path("snow").path("1h").asDouble(0);
 

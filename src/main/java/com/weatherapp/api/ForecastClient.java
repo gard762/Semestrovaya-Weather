@@ -6,6 +6,8 @@ import com.weatherapp.exception.ApiException;
 import com.weatherapp.model.City;
 import com.weatherapp.model.ForecastData;
 import com.weatherapp.model.ForecastEntry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -19,6 +21,8 @@ public class ForecastClient implements ForecastApi {
     private final String apiKey;
     private final String units;
     private final String lang;
+
+    private static final Logger log = LoggerFactory.getLogger(ForecastClient.class);
 
     public ForecastClient(HttpFetcher fetcher, AppConfig config) {
         this.fetcher = fetcher;
@@ -36,7 +40,9 @@ public class ForecastClient implements ForecastApi {
                 + "&units=" + units
                 + "&lang=" + lang
                 + "&appid=" + UrlUtils.encode(apiKey);
-        return parse(fetcher.get(url));
+        ForecastData data = parse(fetcher.get(url));
+        log.debug("Получен прогноз для {}: {} записей", city.name(), data.entries().size());
+        return data;
     }
 
     ForecastData parse(String json) {

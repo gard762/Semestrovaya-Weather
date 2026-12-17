@@ -4,11 +4,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.weatherapp.config.AppConfig;
 import com.weatherapp.exception.ApiException;
 import com.weatherapp.model.City;
-
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GeocodingClient implements GeocodingApi {
+
+    private static final Logger log = (Logger) LoggerFactory.getLogger(GeocodingClient.class);
 
     private static final int LIMIT = 5;
 
@@ -33,7 +36,9 @@ public class GeocodingClient implements GeocodingApi {
                 + "?q=" + UrlUtils.encode(query.trim())
                 + "&limit=" + LIMIT
                 + "&appid=" + UrlUtils.encode(apiKey);
-        return parse(fetcher.get(url));
+        List<City> result = parse(fetcher.get(url));
+        log.debug("Геокодер: по запросу '{}' найдено {} городов", query, result.size());
+        return result;
     }
 
     List<City> parse(String json) {

@@ -56,6 +56,7 @@ public class JdbcCityRepository implements CityRepository {
              PreparedStatement ps = connection.prepareStatement(INSERT_SELECTION)) {
             ps.setLong(1, city.id());
             ps.executeUpdate();
+            log.debug("Зафиксирован выбор города id={}", city.id());
         } catch (SQLException e) {
             throw new DatabaseException("Не удалось сохранить выбор города " + city.name(), e);
         }

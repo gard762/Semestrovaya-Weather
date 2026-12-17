@@ -1,3 +1,14 @@
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\ForecastAggregator.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\ForecastApi.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\ForecastClient.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\GeocodingApi.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\GeocodingClient.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\HttpFetcher.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\JdkHttpFetcher.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\JsonUtils.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\UrlUtils.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\WeatherApi.java
+C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\api\WeatherClient.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\config\AppConfig.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\config\AppConfigTest.java
 C:\Users\markv\Desktop\ЯПы\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\ApiException.java

@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS city_selections;
+DROP TABLE IF EXISTS cities;

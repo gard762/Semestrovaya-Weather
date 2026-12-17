@@ -1,6 +1,6 @@
-package main.java.com.weatherapp.exception;
+package com.weatherapp.exception;
 
-public class ConfigException extends WeatherAppException {
+public class ConfigException extends com.weatherapp.exception.WeatherAppException {
 
     public ConfigException(String message) {
         super(message);

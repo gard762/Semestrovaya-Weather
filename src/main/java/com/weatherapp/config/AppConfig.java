@@ -1,4 +1,4 @@
-package main.java.com.weatherapp.config;
+package com.weatherapp.config;
 
 import main.java.com.weatherapp.exception.ConfigException;
 

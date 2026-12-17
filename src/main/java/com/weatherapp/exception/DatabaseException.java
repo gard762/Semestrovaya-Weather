@@ -1,4 +1,4 @@
-package main.java.com.weatherapp.exception;
+package com.weatherapp.exception;
 
 public class DatabaseException extends WeatherAppException {
 

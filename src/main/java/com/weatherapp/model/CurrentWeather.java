@@ -1,4 +1,4 @@
-package main.java.com.weatherapp.model;
+package com.weatherapp.model;
 
 public record CurrentWeather(
         double temp,

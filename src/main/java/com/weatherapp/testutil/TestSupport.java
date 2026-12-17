@@ -1,6 +1,6 @@
-package main.java.com.weatherapp.testutil;
+package com.weatherapp.testutil;
 
-import main.java.com.weatherapp.config.AppConfig;
+import com.weatherapp.config.AppConfig;
 
 import java.io.IOException;
 import java.io.InputStream;

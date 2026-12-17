@@ -1,6 +1,6 @@
 package com.weatherapp.repository;
 
-import main.java.com.weatherapp.model.City;
+import com.weatherapp.model.City;
 
 import java.util.Optional;
 

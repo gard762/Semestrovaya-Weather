@@ -1,6 +1,6 @@
 package com.weatherapp.config;
 
-import main.java.com.weatherapp.exception.ConfigException;
+import com.weatherapp.exception.ConfigException;
 
 import java.io.IOException;
 import java.io.InputStream;

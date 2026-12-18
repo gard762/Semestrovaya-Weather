@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.weatherapp.service.CityServiceImplTest
 -------------------------------------------------------------------------------
-Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.608 s -- in com.weatherapp.service.CityServiceImplTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.638 s -- in com.weatherapp.service.CityServiceImplTest

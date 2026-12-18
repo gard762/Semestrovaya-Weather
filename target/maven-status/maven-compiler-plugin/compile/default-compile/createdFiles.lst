@@ -3,6 +3,7 @@ com\weatherapp\api\HttpFetcher.class
 com\weatherapp\repository\CityRepository.class
 com\weatherapp\api\WeatherClient.class
 com\weatherapp\exception\WeatherAppException.class
+com\weatherapp\ui\WeatherFormatter.class
 com\weatherapp\exception\ConfigException.class
 com\weatherapp\repository\JdbcCityRepository.class
 com\weatherapp\api\JdkHttpFetcher.class
@@ -27,4 +28,5 @@ com\weatherapp\model\CurrentWeather.class
 com\weatherapp\model\DailyForecast.class
 com\weatherapp\api\ForecastAggregator.class
 com\weatherapp\model\WeatherReport.class
+com\weatherapp\logging\UserActions.class
 com\weatherapp\api\ForecastClient.class

@@ -1,6 +1,7 @@
 com\weatherapp\api\GeocodingClientTest.class
 com\weatherapp\api\UrlUtilsTest.class
 com\weatherapp\config\AppConfigTest.class
+com\weatherapp\ui\WeatherFormatterTest.class
 com\weatherapp\api\ForecastAggregatorTest.class
 com\weatherapp\api\ForecastClientTest.class
 com\weatherapp\repository\JdbcCityRepositoryTest.class

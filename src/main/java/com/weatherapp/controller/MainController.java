@@ -27,8 +27,24 @@ import org.slf4j.LoggerFactory;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Callable;
+import com.weatherapp.model.City;               // уже есть
+import javafx.animation.PauseTransition;
+import javafx.geometry.Side;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
+import javafx.scene.input.KeyCode;
+import javafx.util.Duration;
+import java.util.List;
 
 public class MainController {
+    private static final Duration SUGGEST_DELAY = Duration.millis(400);
+    private static final int MIN_QUERY_LENGTH = 2;
+    private static final int MAX_SUGGESTIONS = 5;
+
+    private final ContextMenu suggestionsMenu = new ContextMenu();
+    private final PauseTransition debounce = new PauseTransition(SUGGEST_DELAY);
+    private boolean suppressSuggest;   // true, когда текст меняем программно
+    private long suggestRequestId;     // устаревшие ответы подсказок игнорируем
 
     private static final Logger log = LoggerFactory.getLogger(MainController.class);
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
@@ -72,6 +88,14 @@ public class MainController {
         placeholderLabel.visibleProperty().bind(contentBox.visibleProperty().not());
         searchField.setOnAction(event -> onSearch());
         searchButton.setOnAction(event -> onSearch());
+        suggestionsMenu.getStyleClass().add("suggestions");
+        debounce.setOnFinished(event -> requestSuggestions(searchField.getText()));
+        searchField.textProperty().addListener((obs, oldText, newText) -> onTextChanged(newText));
+        searchField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ESCAPE) {
+                hideSuggestions();
+            }
+        });
     }
 
     /** Вызывается из MainApp после показа окна: подгружает последний город из БД. */
@@ -97,6 +121,7 @@ public class MainController {
 
     private void onSearch() {
         String query = searchField.getText() == null ? "" : searchField.getText().trim();
+        hideSuggestions();
         if (query.isEmpty()) {
             showStatus("Введите название города");
             return;
@@ -169,7 +194,13 @@ public class MainController {
     }
 
     private void setSearchText(String text) {
-        searchField.setText(text);
+        suppressSuggest = true;
+        try {
+            searchField.setText(text);
+            searchField.positionCaret(text.length());
+        } finally {
+            suppressSuggest = false;
+        }
     }
 
     private void setBusy(boolean busy) {
@@ -197,6 +228,74 @@ public class MainController {
             showStatus("");
             AlertHelper.error("Непредвиденная ошибка", "Подробности записаны в logs/error.log");
         }
+    }
+
+    // ---------- подсказки ----------
+
+    private void onTextChanged(String text) {
+        if (suppressSuggest) {
+            return;
+        }
+        debounce.stop();                       // каждое нажатие сбрасывает таймер
+        String query = text == null ? "" : text.trim();
+        if (query.length() < MIN_QUERY_LENGTH) {
+            hideSuggestions();
+            return;
+        }
+        debounce.playFromStart();              // запрос уйдёт, только когда пользователь «замолчал»
+    }
+
+    private void requestSuggestions(String text) {
+        String query = text.trim();
+        long id = ++suggestRequestId;
+        UserActions.log("Запрос подсказок для '{}'", query);
+        async.run(() -> cityService.suggest(query),
+                cities -> {
+                    if (id == suggestRequestId) {
+                        showSuggestions(cities);
+                    }
+                },
+                error -> {
+                    if (id == suggestRequestId) {
+                        // Alert на каждое нажатие раздражал бы: ошибку пишем в файл и в строку статуса
+                        log.error("Не удалось получить подсказки для '{}'", query, error);
+                        showStatus("Не удалось получить подсказки: " + error.getMessage());
+                    }
+                });
+    }
+
+    private void showSuggestions(List<City> cities) {
+        if (cities.isEmpty()) {
+            MenuItem none = new MenuItem("Ничего не найдено");
+            none.setDisable(true);
+            suggestionsMenu.getItems().setAll(none);
+        } else {
+            List<MenuItem> items = cities.stream()
+                    .limit(MAX_SUGGESTIONS)
+                    .map(city -> {
+                        MenuItem item = new MenuItem(city.displayName());
+                        item.setOnAction(event -> onSuggestionChosen(city));
+                        return item;
+                    })
+                    .toList();
+            suggestionsMenu.getItems().setAll(items);
+        }
+        if (!suggestionsMenu.isShowing()) {
+            suggestionsMenu.show(searchField, Side.BOTTOM, 0, 0);
+        }
+    }
+
+    private void onSuggestionChosen(City city) {
+        hideSuggestions();
+        setSearchText(city.displayName());
+        UserActions.log("Выбран город из подсказок: {}", city.displayName());
+        loadCity(city, true);
+    }
+
+    private void hideSuggestions() {
+        debounce.stop();
+        suggestRequestId++;                    // отменяем ответы, которые ещё в пути
+        suggestionsMenu.hide();
     }
 
     private record Loaded(City city, WeatherReport report) {

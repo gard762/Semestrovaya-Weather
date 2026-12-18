@@ -1,0 +1,42 @@
+.root-pane {
+    -fx-background-color: #eef2f7;
+    -fx-font-family: "Segoe UI", "Roboto", "Arial";
+    -fx-font-size: 14px;
+}
+.text-field {
+    -fx-font-size: 16px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #c5cfdb;
+}
+.button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-padding: 8 22;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #2563eb; }
+.button:disabled { -fx-opacity: 0.6; }
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);
+}
+.city-title    { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1f2937; }
+.temp          { -fx-font-size: 44px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.description   { -fx-font-size: 18px; -fx-text-fill: #374151; }
+.section-title { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2937; }
+.caption       { -fx-text-fill: #6b7280; }
+.day-title     { -fx-font-weight: bold; -fx-text-fill: #1f2937; }
+.day-range     { -fx-font-size: 16px; -fx-font-weight: bold; }
+.placeholder   { -fx-font-size: 18px; -fx-text-fill: #9ca3af; }
+.status        { -fx-text-fill: #6b7280; }
+
+/* выпадающий список подсказок */
+.suggestions { -fx-min-width: 320px; }
+.suggestions .menu-item .label { -fx-font-size: 14px; }

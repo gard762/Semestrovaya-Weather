@@ -11,6 +11,7 @@ C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\api
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\api\WeatherClient.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\AppContext.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\config\AppConfig.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\controller\MainController.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\db\ConnectionFactory.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\db\DatabaseInitializer.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\ApiException.java
@@ -19,6 +20,9 @@ C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\exc
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\DatabaseException.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\exception\WeatherAppException.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\logging\UserActions.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\MainApp.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\mock\MockCityService.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\mock\MockWeatherService.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\model\City.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\model\CurrentWeather.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\model\DailyForecast.java
@@ -32,4 +36,8 @@ C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ser
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\service\WeatherService.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\service\WeatherServiceImpl.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\testutil\TestSupport.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ui\AlertHelper.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ui\AsyncRunner.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ui\DayCardFactory.java
+C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ui\IconCache.java
 C:\Users\student\Documents\Semestrovaya-Weather\src\main\java\com\weatherapp\ui\WeatherFormatter.java
